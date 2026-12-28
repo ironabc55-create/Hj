@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our Love World — อ้น & ซาร่า</title>
+<meta name="claude:search" content="เว็บของขวัญธีมชมพูพาสเทลสำหรับคู่รัก มีมินิเกม 4 เกม จดหมายรักในซอง และกล่องเซอร์ไพรส์พร้อมเพลง. A pink love-gift website with mini games, love letters and a surprise box.">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#ff8fb8;--d:#c92f6b;--l:#ffd9e8;--c:#fff7ee;--b:#7a4a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:Mali,'Sukhumvit Set',Tahoma,sans-serif;color:var(--b);background:radial-gradient(#fff 3px,transparent 4px) 0 0/34px 34px,var(--l);text-align:center;color-scheme:light}
+header{display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 12px 0;position:relative;z-index:2}
+main{max-width:540px;margin:auto;padding:16px 14px 110px;position:relative;z-index:1}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--b)}
+.btn,.opt,.tile,nav button,header button{background:#fff;border:3px solid var(--d);border-radius:18px;box-shadow:0 5px 0 var(--d);padding:9px 16px;font-weight:700}
+.btn:active,.opt:active,.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+.btn{background:var(--d);color:#fff;margin:10px 5px;border-color:#8f1f4a;box-shadow:0 5px 0 #8f1f4a}
+.big{font-size:1.25rem;font-weight:700}
+.go{animation:pulse 1.4s infinite;font-size:1.3rem}
+.panel{background:var(--c);border:4px solid var(--p);border-radius:28px;padding:0 14px 18px;box-shadow:0 8px 0 #f3a9c5}
+h1{color:var(--d);font-size:2.4rem;margin:.3em 0}
+h2{background:var(--p);color:#4d1830;margin:0 -14px 14px;padding:10px;border-radius:22px 22px 0 0;font-size:1.25rem}
+.opt{display:block;width:100%;margin:12px 0;text-align:left}
+.opt.yes{background:#c9f2cf}.opt.no{background:#ffc2c2}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{padding:18px 6px;font-size:2rem}.tile span,.tile small{display:block;font-size:1rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:8px 6px calc(12px + env(safe-area-inset-bottom));background:var(--c);z-index:3}
+nav[hidden]{display:none}nav button{padding:6px 10px;font-size:.9rem}
+input[type=password]{width:100%;padding:12px;text-align:center;font-size:1.5rem;border:3px solid var(--p);border-radius:16px}
+.hud{display:flex;justify-content:space-around;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.mc{aspect-ratio:1;border:3px solid var(--d);border-radius:14px;background:var(--p);font-size:2rem;padding:0}
+.mc:empty:after{content:'🎀';font-size:1.3rem}
+.mc.up{background:#fff;animation:pop .3s}
+#field{height:44vh;min-height:250px;position:relative;overflow:hidden;background:#fff;border:3px dashed var(--p);border-radius:18px;touch-action:none}
+.heart{position:absolute;top:-60px;border:0;background:none;padding:4px;line-height:1;animation:fall linear forwards}
+ol{padding:0;list-style:none}
+li{display:flex;gap:6px;align-items:center;background:#fff;border:3px solid var(--p);border-radius:16px;margin:8px 0;padding:8px}
+li span{flex:1;text-align:left}li button{width:40px;height:40px;border-radius:12px;border:2px solid var(--d);background:var(--l)}
+li button:disabled{opacity:.3}
+.env{position:relative;display:block;width:240px;height:150px;margin:80px auto 10px;border:0;background:#e8689a;padding:0;perspective:600px}
+.env>*{position:absolute;left:0;right:0}
+.paper{top:12px;bottom:8px;margin:0 16px;background:#fff;transition:.6s .4s;font-size:2rem;padding-top:14px}
+.pocket{bottom:0;height:100%;background:var(--p);clip-path:polygon(0 25%,50% 70%,100% 25%,100% 100%,0 100%);z-index:2}
+.flap{top:0;height:58%;background:#ffabc9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.5s;z-index:3}
+.seal{top:62px;z-index:4;font-size:2rem}
+.env.open .flap{transform:rotateX(180deg);z-index:0}.env.open .paper{translate:0 -75px}.env.open .seal{opacity:0}
+.letter{background:#fff;border:3px dashed var(--p);border-radius:16px;padding:16px;animation:pop .5s;line-height:1.8}
+.box{width:170px;height:170px;position:relative;border:0;background:none;margin:40px auto 10px;display:block;animation:pulse 1.4s infinite}
+.box i{position:absolute;font-style:normal}
+.box .body{inset:55px 12px 0;background:linear-gradient(90deg,var(--p) 42%,var(--c) 42% 58%,var(--p) 58%);border:3px solid var(--d)}
+.box .lid{left:0;right:0;top:30px;height:34px;background:var(--d);font-size:3rem;line-height:0;transition:.5s}
+.box.open{animation:none}.box.open .lid{translate:30px -45px;rotate:22deg}
+#toast{position:fixed;top:14px;left:50%;translate:-50% -200%;width:max-content;max-width:90%;background:var(--b);color:#fff;padding:10px 18px;border-radius:30px;transition:.4s;z-index:9;visibility:hidden}
+#toast.on{translate:-50% 0;visibility:visible}
+.deco,.fx{position:fixed;pointer-events:none}
+.deco{animation:float 5s ease-in-out infinite alternate;opacity:.7}
+.fx{top:-30px;z-index:8;animation:fall 2.6s linear forwards}
+@keyframes float{to{translate:0 -30px;opacity:.25;rotate:15deg}}
+@keyframes fall{to{top:105%;rotate:40deg}}
+@keyframes pulse{50%{scale:1.07}}
+@keyframes pop{from{scale:.7;opacity:0}}
+@media(prefers-reduced-motion:reduce){.deco,.go,.box{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<header><button data-go="home">🏠 หน้าแรก</button><button id="mu" aria-pressed="false">🎵 เปิดเพลง</button></header>
+<main id="app"><h1>Our Love World</h1><section class="panel"><h2>เว็บยังไม่ทำงานตรงนี้ 🥺</h2><p>ถ้าเห็นข้อความนี้ค้างอยู่ แปลว่าแอปที่เปิดไฟล์ไม่รันโค้ดของเว็บ ปุ่มและเกมเลยไม่ขึ้น</p><p class="big">ให้เปิดด้วยลิงก์เว็บใน Safari หรือ Chrome นะ 💕</p></section></main>
+<nav id="nav" hidden><button data-go="menu">🌸 เมนู</button><button data-go="games">🎮 เกม</button><button data-go="letters">💌 จดหมาย</button><button data-go="surprise">🎁 เซอร์ไพรส์</button></nav>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const KEYS=['quiz','mem','catch','puz'];
+let S={done:{},best:{}},open=false,T=[];
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('olw')))}catch(e){}
+const save=()=>{try{localStorage.setItem('olw',JSON.stringify(S))}catch(e){}};
+const later=(f,m)=>T.push(setTimeout(f,m)),every=(f,m)=>T.push(setInterval(f,m));
+const stop=()=>{T.forEach(i=>clearTimeout(i));T=[]};
+const rnd=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const card=(t,b)=>`<section class="panel"><h2>${t}</h2>${b}</section>`;
+const again=(k,t='เริ่มเกมใหม่')=>`<button class="btn" data-go="${k}">${t}</button>`;
+const tile=(k,i,t,s='')=>`<button class="tile" data-go="${k}">${i}<span>${t}</span><small>${s}</small></button>`;
+const count=()=>KEYS.filter(k=>S.done[k]).length;
+function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(toast.i);toast.i=setTimeout(()=>t.className='',3000)}
+function party(){for(let i=0;i<45;i++){const e=document.createElement('span');e.className='fx';e.textContent=rnd(['💖','💕','🎉','✨','🌸','🎀']);e.style.left=Math.random()*95+'%';e.style.animationDelay=Math.random()+'s';document.body.append(e);setTimeout(()=>e.remove(),3800)}}
+function mark(k,v,low){const before=count();S.done[k]=1;const b=S.best[k];if(b==null||(low?v<b:v>b))S.best[k]=v;save();toast(before<4&&count()==4?'🎀 ครบทุกเกมแล้ว! ไปเปิดเซอร์ไพรส์พิเศษได้เลย':'⭐ ภารกิจสำเร็จ!')}
+const Q=[['ซาร่าชอบสีอะไร',['สีฟ้า','สีน้ำตาล','สีม่วง','สีชมพู'],1],['ซาร่าชอบกินอะไร',['ไอติม','บราวนี่','เค้ก','คุ้กกี้'],0],['ซาร่ารักอ้นแค่ไหน',['ไม่รักเลย','รัก 1/10','รักเท่าจักรวาล','รักแบบอินฟินิตี้'],3],['ซาร่าชอบสัตว์อะไร',['แมว','กระต่าย','หมา','แฮมเต้อ'],0],['ซาร่าชอบตัวละครอะไร',['โดราเอม่อน','ชินจัง','คิตตี้','ไม่ชอบสักตัว'],3]];
+const P=['ซาร่าเจออ้นในเกม','ซาร่าขอให้อ้นสอนใช้โปร','ซาร่าขอไอจีอ้น','ซาร่าทักหาอ้น','อ้นสอนซาร่าใช้โปร'];
+const L=[['💗 จดหมายรักถึงอ้น','ถึงอ้นของเค้า<br>ขอบคุณที่เข้ามาในโลกของเค้านะ จากคนที่เจอกันในเกม กลายเป็นคนที่เค้าอยากเจอทุกวัน รักเธอแบบอินฟินิตี้เลย ♡<br>— ซาร่า'],['🌙 เปิดถ้าเธอคิดถึงเค้า','โอ๋ๆ เดี๋ยวเค้าว่างจาโทรหาน้าา~~ คิดถึงเหมือนกันค่ะ'],['🌧️ เปิดถ้าเธอรู้สึกเศร้า','โอ๋ๆๆๆ ที่รักเป็นอะไรคะ มาระบายให้ซาร่าฟังมา จุ้บๆมั้ววะะ'],['🧸 เปิดถ้าเธออยากได้กอด','ง่าา มากอดมา เค้ารักเธอที่สุดเยยย']];
+const M=['เค้ารักอ้นที่สุดในโลกเลย 💖','อยู่ด้วยกันไปนาน ๆ นะ 🌸','วันนี้อ้นน่ารักมากเลยรู้ไหม ✨','รักแบบอินฟินิตี้ ∞','กินข้าวด้วยนะคนเก่ง เค้าเป็นห่วง 🍚','ยิ้มหน่อยน้า เค้าชอบรอยยิ้มเธอ 🎀'];
+const V={
+home(){app.innerHTML=`<div style="font-size:4rem;margin-top:8vh">🎀💞🎀</div><h1>Our Love World</h1><p class="big">Welcome to อ้น & ซาร่า’s little world ♡</p><button class="btn go" data-go="${open?'menu':'lock'}">Start Our Journey</button>`},
+lock(){app.innerHTML=card('🔐 รหัสลับของเรา',`<p>ใส่วันเกิดซาร่าเพื่อเข้าไปนะ</p><form id="f"><input id="pw" type="password" inputmode="numeric" autocomplete="off" aria-label="รหัส"><button class="btn">เข้าสู่โลกของเรา</button></form><p id="res" role="alert"></p>`);$('#f').onsubmit=e=>{e.preventDefault();if($('#pw').value.trim()==='12312'){open=true;go('menu');toast('ยินดีต้อนรับน้า 💕')}else{$('#res').textContent='รหัสยังไม่ถูก ลองใหม่อีกทีน้า 🥺';$('#pw').value=''}}},
+menu(){app.innerHTML=card('🌸 โลกใบเล็กของเรา',`<p>ภารกิจเกมสำเร็จ ${count()}/4 ⭐</p><div class="tiles">${tile('games','🎮','มินิเกม')}${tile('letters','💌','จดหมายรัก')}${tile('surprise','🎁','เซอร์ไพรส์')}${tile('home','🏠','หน้าแรก')}</div>`)},
+games(){const s=(k,f)=>S.done[k]?'⭐ '+f(S.best[k]):'ยังไม่สำเร็จ';app.innerHTML=card('🎮 มินิเกม',`<div class="tiles">${tile('quiz','❓','Love Quiz',s('quiz',v=>v+'/5'))}${tile('mem','🃏','จับคู่ภาพ',s('mem',v=>'ดีสุด '+v+' ครั้ง'))}${tile('catch','💖','เก็บหัวใจ',s('catch',v=>v+' คะแนน'))}${tile('puz','🧩','ความทรงจำ',s('puz',()=>'สำเร็จ'))}</div>`)},
+quiz(){let n=0,sc=0;const ask=()=>{const[t,o,a]=Q[n];app.innerHTML=card(`ข้อ ${n+1}/5 ⭐ ${sc}`,`<p class="big">${t}</p>`+o.map((x,i)=>`<button class="opt">${i+1}. ${x}</button>`).join(''));const B=[...app.querySelectorAll('.opt')];B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.disabled=true);if(i==a)sc++;else b.classList.add('no');B[a].classList.add('yes');later(()=>{if(++n<5)return ask();app.innerHTML=card('จบเกมแล้ว',`<p class="big">ได้ ${sc}/5 คะแนน</p><p>${sc==5?'รู้ใจเค้าสุด ๆ เลย 💖':'ลองอีกทีน้า เค้าเอาใจช่วย 🌸'}</p>`+again('quiz','เล่นอีกครั้ง'));mark('quiz',sc)},1000)})};ask()},
+mem(){const E=['🐱','🍦','🧸','🌸','💖','⭐','🎮','🍫'],d=shuffle([...E,...E]);let a,lock,n=0,pairs=0,end,over;app.innerHTML=card('🃏 จับคู่ภาพ',`<p class="hud"><span id="tm">⏱ 5:00</span><span id="mv">เปิด 0 ครั้ง</span></p><div class="grid">${d.map((x,i)=>`<button class="mc" aria-label="การ์ดใบที่ ${i+1}"></button>`).join('')}</div><p class="big" id="res"></p>`+again('mem'));app.querySelectorAll('.mc').forEach((b,i)=>b.onclick=()=>{if(over||lock||b.textContent)return;if(!end){end=Date.now()+3e5;every(()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('#tm').textContent=`⏱ ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s){over=true;stop();$('#res').textContent='หมดเวลา แพ้รอบนี้ กดเริ่มเกมใหม่นะ 🥺'}},250)}b.textContent=d[i];b.classList.add('up');$('#mv').textContent=`เปิด ${++n} ครั้ง`;if(!a){a=b;return}if(a.textContent===b.textContent){a=null;if(++pairs==8){over=true;stop();$('#res').textContent='เก่งที่สุดเลยค่ะอ้นของเค้า';mark('mem',n,true);party()}}else{lock=true;later(()=>{[a,b].forEach(x=>{x.textContent='';x.classList.remove('up')});a=null;lock=false},800)}})},
+catch(){app.innerHTML=card('💖 เก็บหัวใจ',`<p>ความยาก <select id="lv"><option value="0">ง่าย</option><option value="1" selected>กลาง</option><option value="2">ยาก</option></select></p><p>ความเร็ว <input id="sp" type="range" min="1" max="5" value="3"></p><p class="hud"><span id="tm">⏱ 30</span><span id="sc">คะแนน 0</span></p><button class="btn" id="start">เริ่มเกม</button><div id="field"></div><p class="big" id="res"></p>`);$('#start').onclick=()=>{stop();const F=$('#field'),lv=+$('#lv').value,dur=5-$('#sp').value*.7;let t=30,sc=0;F.innerHTML='';$('#res').textContent='';$('#sc').textContent='คะแนน 0';$('#tm').textContent='⏱ 30';$('#start').textContent='เริ่มเกมใหม่';every(()=>{const h=document.createElement('button');h.className='heart';h.textContent=rnd(['💖','💗','💕']);h.style.cssText=`left:${Math.random()*82}%;font-size:${[44,36,28][lv]}px;animation-duration:${dur}s`;h.onpointerdown=h.onclick=()=>{if(!h.isConnected)return;h.remove();$('#sc').textContent='คะแนน '+ ++sc};h.onanimationend=()=>h.remove();F.append(h)},[700,520,380][lv]);every(()=>{$('#tm').textContent='⏱ '+ --t;if(t<=0){stop();F.innerHTML='';$('#res').textContent=`หมดเวลา! ได้ ${sc} คะแนน 💕`;if(sc)mark('catch',sc)}},1000)}},
+puz(){let a;do a=shuffle([0,1,2,3,4]);while(a.every((v,i)=>v==i));app.innerHTML=card('🧩 เรียงความทรงจำ',`<p>เรียงจากเหตุการณ์แรกไปล่าสุด</p><ol id="list"></ol><p class="big" id="res"></p><button class="btn" id="chk">ตรวจคำตอบ</button>`+again('puz','สลับใหม่'));const draw=()=>$('#list').innerHTML=a.map((v,i)=>`<li><span>${P[v]}</span><button data-i="${i}" data-s="-1" aria-label="เลื่อนขึ้น" ${i?'':'disabled'}>▲</button><button data-i="${i}" data-s="1" aria-label="เลื่อนลง" ${i<4?'':'disabled'}>▼</button></li>`).join('');draw();$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.s;[a[i],a[j]]=[a[j],a[i]];$('#res').textContent='';draw()};$('#chk').onclick=()=>{const n=a.filter((v,i)=>v==i).length;if(n<5)return $('#res').textContent=`ถูกตำแหน่ง ${n}/5 ลองอีกนิดน้า`;$('#res').textContent='เรียงถูกหมดเลย! จำเรื่องของเราได้เก่งมาก 💞';mark('puz',5);party()}},
+letters(){app.innerHTML=card('💌 จดหมายรัก',L.map(l=>`<button class="opt">${l[0]}</button>`).join('')+'<div id="env"></div>');app.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{stop();const E=$('#env');E.innerHTML=`<button class="env" aria-label="เปิดซองจดหมาย"><span class="paper">💕</span><span class="pocket"></span><span class="flap"></span><span class="seal">💗</span></button><p id="tip">แตะซองเพื่อเปิด</p>`;const v=E.firstChild;v.onclick=()=>{if(v.classList.contains('open'))return;v.classList.add('open');later(()=>{$('#tip').outerHTML=`<div class="letter"><b>${L[i][0]}</b><p>${L[i][1]}</p></div>`;$('.letter').scrollIntoView?.({behavior:'smooth',block:'center'})},900)};E.scrollIntoView?.({behavior:'smooth'})})},
+surprise(){const all=count()==4;let last;app.innerHTML=card('🎁 กล่องเซอร์ไพรส์',`<button class="box" id="box" aria-label="เปิดกล่องของขวัญ"><i class="body"></i><i class="lid">🎀</i></button><p class="big" id="msg">แตะกล่องได้เลย</p>`+(all?'<button class="btn go" id="sp">✨ เซอร์ไพรส์พิเศษ</button><div id="more"></div>':`<p>🔒 เล่นครบ 4 เกมเพื่อปลดล็อกเซอร์ไพรส์พิเศษ (${count()}/4)</p>`));$('#box').onclick=()=>{const b=$('#box');b.classList.remove('open');void b.offsetWidth;b.classList.add('open');last=rnd(M.filter(x=>x!==last));$('#msg').textContent=last;party()};if(all)$('#sp').onclick=()=>{$('#more').innerHTML='<div class="letter">🏆 อ้นเล่นครบทุกเกมแล้ว!<p>รางวัลคือคูปองกอด 1,000 ครั้ง และหัวใจของซาร่าทั้งดวง ใช้ได้ตลอดไป ไม่มีวันหมดอายุ 💍💖</p></div>';party()}}
+};
+function go(n){stop();if(!open&&n!='home')n='lock';$('#nav').hidden=!open;V[n]();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+let ac,mi,k=0;const N=[523,659,784,659,698,880,784,659,587,698,880,698,659,784,1047,784];
+$('#mu').onclick=()=>{const b=$('#mu');if(mi){clearInterval(mi);mi=0}else{const A=window.AudioContext||window.webkitAudioContext;if(!A)return toast('เครื่องนี้เล่นเพลงไม่ได้');ac=ac||new A;ac.resume();mi=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=N[k++%16];g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.8)},420)}b.textContent=mi?'🔇 ปิดเพลง':'🎵 เปิดเพลง';b.setAttribute('aria-pressed',!!mi)};
+for(let i=0;i<16;i++){const e=document.createElement('span');e.className='deco';e.textContent=['💗','🌸','⭐','🎀'][i%4];e.style.cssText=`left:${Math.random()*94}%;top:${Math.random()*94}%;font-size:${14+Math.random()*18}px;animation-delay:-${Math.random()*5}s`;$('#bg').append(e)}
+go('home');
+</script>
+</body>
+</html>
